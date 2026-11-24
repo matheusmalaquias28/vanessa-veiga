@@ -11,6 +11,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sobre" },
 };
 
+const bioBold = "font-medium text-paper";
+
+/** Converte trechos marcados com **texto** em <strong>. */
+function withBold(text: string, className: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className={className}>
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 export default function SobrePage() {
   return (
     <>
@@ -75,8 +90,10 @@ export default function SobrePage() {
               </FadeUp>
               <FadeUp delay={0.1} className="space-y-6 font-extralight leading-relaxed text-paper/75 md:text-lg">
                 <p>
-                  Ao longo dessa trajetória, participou de projetos como Olga, Vai que Cola 2, Jovens Polacas, Depois do
-                  Universo, Segunda Chamada e muitas outras produções.
+                  Ao longo dessa trajetória, participou de projetos como <strong className={bioBold}>Olga</strong>,{" "}
+                  <strong className={bioBold}>Vai que Cola 2</strong>, <strong className={bioBold}>Jovens Polacas</strong>,{" "}
+                  <strong className={bioBold}>Depois do Universo</strong>,{" "}
+                  <strong className={bioBold}>Segunda Chamada</strong> e muitas outras produções.
                 </p>
                 <p>
                   Com um olhar atento às particularidades de cada narrativa, Vanessa desenvolve processos de seleção que
@@ -127,7 +144,7 @@ export default function SobrePage() {
             </SplitReveal>
             <FadeUp className="mt-12 max-w-[68ch] columns-1 gap-12 space-y-6 font-light leading-relaxed text-ink/75 md:text-lg xl:max-w-none xl:columns-2 [&>p]:break-inside-avoid">
               {miniBio.map((p) => (
-                <p key={p.slice(0, 24)}>{p}</p>
+                <p key={p.slice(0, 24)}>{withBold(p, "font-medium text-ink")}</p>
               ))}
             </FadeUp>
           </div>

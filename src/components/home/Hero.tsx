@@ -234,7 +234,7 @@ export function Hero() {
       {/* texto */}
       <div className="hr-copy invisible absolute inset-x-0 bottom-0 z-40 px-5 pb-10 md:px-10 md:pb-14">
         <p className="hr-fade eyebrow mb-6 text-paper/70">Vanessa Veiga — Direção de Elenco</p>
-        <h1 className="hr-title display max-w-[11ch] text-[clamp(3.25rem,8.6vw,10.5rem)]">
+        <h1 className="hr-title display max-w-[11ch] text-[clamp(3.25rem,min(8.6vw,12.5svh),10.5rem)]">
           Toda história começa com um <span className="serif-accent text-crimson">encontro.</span>
         </h1>
         <div className="mt-8 flex flex-col gap-8 lg:mt-10 lg:max-w-[30%]">

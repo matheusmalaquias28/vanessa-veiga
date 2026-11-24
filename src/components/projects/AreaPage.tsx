@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { byCategory, categories, categoryOrder, getProject, type Category, type Project } from "@/lib/content";
+import { byCategory, categories, categoryOrder, filmGroups, filmKind, getProject, type Category, type Project } from "@/lib/content";
 import { ArrowLink } from "../ui/ArrowLink";
 import { FadeUp, RevealImage, SplitReveal } from "../ui/motion";
 import { ProjectCard } from "./ProjectCard";
@@ -50,13 +50,17 @@ export function AreaPage({ config }: { config: AreaConfig }) {
   const next = categories[categoryOrder[(categoryOrder.indexOf(config.category) + 1) % categoryOrder.length]];
   const dark = config.dark;
 
+  // TV separa dramaturgia de programas; filmes separam longas de curtas
   const groups =
     config.category === "tv"
       ? [
           { title: "Dramaturgia", items: rest.filter((p) => p.tvGroup === "dramaturgia") },
           { title: "Programas & Especiais", items: rest.filter((p) => p.tvGroup === "programas") },
         ]
-      : [{ title: "Demais produções", items: rest }];
+      : [
+          ...filmGroups.map((g) => ({ title: g.title, items: rest.filter((p) => filmKind(p) === g.kind) })),
+          { title: "Demais produções", items: rest.filter((p) => !filmKind(p)) },
+        ];
 
   return (
     <div className={dark ? "bg-ink text-paper" : "bg-canvas text-ink"}>

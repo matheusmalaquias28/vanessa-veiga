@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Flip, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { categories, categoryOrder, projects, type Category } from "@/lib/content";
+import { categories, categoryOrder, filmGroups, filmKind, projects, type Category, type Project } from "@/lib/content";
 import { ProjectCard } from "./ProjectCard";
 
 type Filter = "todos" | Category;
@@ -47,8 +47,13 @@ export function ProjectIndex() {
     { scope: grid, dependencies: [filter] },
   );
 
-  const visible = (c: Category) => filter === "todos" || filter === c;
-  const count = filter === "todos" ? projects.length : projects.filter((p) => p.category === filter).length;
+  const items = ordered.filter((p) => filter === "todos" || p.category === filter);
+  // no filtro Cinema, longas e curtas aparecem em seções separadas
+  const sections: { title?: string; items: Project[] }[] =
+    filter === "cinema"
+      ? filmGroups.map((g) => ({ title: g.title, items: items.filter((p) => filmKind(p) === g.kind) }))
+      : [{ items }];
+  const count = items.length;
 
   return (
     <div>
@@ -72,13 +77,26 @@ export function ProjectIndex() {
       </div>
 
       {/* colunas (masonry): cada imagem mantém o próprio formato, pôster vertical ou banner horizontal, sem cortes */}
-      <div ref={grid} className="columns-1 gap-x-8 sm:columns-2 lg:columns-3">
-        {ordered.map((p) =>
-          visible(p.category) ? (
-            <div key={p.slug} data-flip-id={p.slug} className="pi-item mb-8 break-inside-avoid">
-              <ProjectCard project={p} poster aspect="aspect-video" />
-            </div>
-          ) : null,
+      <div ref={grid} className="space-y-16">
+        {sections.map(
+          (s) =>
+            s.items.length > 0 && (
+              <section key={s.title ?? "todos"}>
+                {s.title && (
+                  <div className="mb-8 flex items-end justify-between border-t border-ink/15 pt-6">
+                    <h2 className="display text-[clamp(1.75rem,3vw,3rem)]">{s.title}</h2>
+                    <p className="text-xs font-light text-ink/60 tabular-nums">{s.items.length} produções</p>
+                  </div>
+                )}
+                <div className="columns-1 gap-x-8 sm:columns-2 lg:columns-3">
+                  {s.items.map((p) => (
+                    <div key={p.slug} data-flip-id={p.slug} className="pi-item mb-8 break-inside-avoid">
+                      <ProjectCard project={p} poster aspect="aspect-video" />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ),
         )}
       </div>
     </div>

@@ -198,12 +198,27 @@ const projectList: Project[] = [
     image: "/images/projetos/o-ultimo-cine-drive-in.webp",
   },
   {
-    slug: "dia-de-preto",
-    title: "Dia de Preto",
+    slug: "a-floresta-que-se-move",
+    title: "A Floresta que se Move",
     category: "cinema",
-    format: "Curta-metragem",
-    year: "2012",
-    image: "/images/projetos/dia-de-preto.webp",
+    format: "Longa-metragem",
+    year: "2015",
+    direction: "Vinícius Coimbra",
+    cast: "Ana Paula Arósio, Gabriel Braga Nunes, Ângelo Antônio, Fernando Alves Pinto e Nelson Xavier",
+    description: "Suspense que transporta Macbeth, de Shakespeare, para o mundo corporativo.",
+    image: "/images/projetos/galeria/a-floresta-que-se-move/04.webp",
+  },
+  {
+    slug: "la-vinganca",
+    title: "La Vingança",
+    category: "cinema",
+    format: "Longa-metragem",
+    year: "2017",
+    production: "Querosene Filmes",
+    direction: "Fernando Fraiha e Jiddu Pinheiro",
+    cast: "Felipe Rocha, Daniel Furlan e Leandra Leal",
+    description: "Comédia de estrada entre São Paulo e Buenos Aires, em coprodução Brasil–Argentina.",
+    image: "/images/projetos/galeria/la-vinganca/06.webp",
   },
   { slug: "sexa", title: "Sexa", category: "cinema", production: "Giros Filmes", image: "/images/projetos/sexa.webp" },
   {
@@ -232,7 +247,16 @@ const projectList: Project[] = [
     image: "/images/projetos/cacilda-becker-em-cena-aberta.webp",
     status: "em-desenvolvimento",
   },
+  // curtas-metragens ficam no fim do cinema, depois dos longas
   { slug: "cinco-contra-um", title: "Cinco Contra Um", category: "cinema", image: "/images/projetos/cinco-contra-um.webp" },
+  {
+    slug: "dia-de-preto",
+    title: "Dia de Preto",
+    category: "cinema",
+    format: "Curta-metragem",
+    year: "2012",
+    image: "/images/projetos/dia-de-preto.webp",
+  },
 
   // ─── Streaming ────────────────────────────────────────────
   {
@@ -369,7 +393,7 @@ const projectList: Project[] = [
     format: "Musical",
     year: "2016",
     direction: "Ulysses Cruz",
-    image: u("1550026593-cb89847b168d"),
+    image: "/images/projetos/galeria/rio-mais-brasil/01.webp",
   },
   {
     slug: "cinderella",
@@ -456,24 +480,24 @@ const projectList: Project[] = [
   { slug: "nada-sera-como-antes", title: "Nada Será Como Antes", category: "tv", tvGroup: "dramaturgia", format: "Série", year: "2015", production: "TV Globo", image: "/images/projetos/nada-sera-como-antes.webp" },
   { slug: "babilonia", title: "Babilônia", category: "tv", tvGroup: "dramaturgia", format: "Novela", year: "2015", production: "TV Globo", image: "/images/projetos/babilonia.webp" },
   { slug: "malhacao", title: "Malhação", category: "tv", tvGroup: "dramaturgia", format: "Novela", year: "1998, 2009, 2013–2014", production: "TV Globo", image: "/images/projetos/malhacao.webp" },
-  { slug: "acampamento-de-ferias-iii", title: "Acampamento de Férias III", category: "tv", tvGroup: "dramaturgia", year: "2011", production: "TV Globo", image: u("1556912300-3017f3de2aa6") },
-  { slug: "acampamento-de-ferias-ii", title: "Acampamento de Férias II", category: "tv", tvGroup: "dramaturgia", year: "2010", production: "TV Globo", image: u("1556229868-7b2d4b56b909") },
-  { slug: "clara-e-o-chuveiro-do-tempo", title: "Clara e o Chuveiro do Tempo", category: "tv", tvGroup: "dramaturgia", year: "2006", production: "TV Globo", image: u("1542460533-50ac46fb13d7") },
-  { slug: "por-toda-a-minha-vida", title: "Por Toda a Minha Vida", category: "tv", tvGroup: "dramaturgia", year: "2006", production: "TV Globo", image: u("1762979772530-81c3a60f5010") },
+  { slug: "acampamento-de-ferias-iii", title: "Acampamento de Férias III", category: "tv", tvGroup: "dramaturgia", year: "2011", production: "TV Globo", image: "/images/projetos/galeria/acampamento-de-ferias-iii/01.webp" },
+  { slug: "acampamento-de-ferias-ii", title: "Acampamento de Férias II", category: "tv", tvGroup: "dramaturgia", year: "2010", production: "TV Globo", image: "/images/projetos/galeria/acampamento-de-ferias-ii/01.webp" },
+  { slug: "clara-e-o-chuveiro-do-tempo", title: "Clara e o Chuveiro do Tempo", category: "tv", tvGroup: "dramaturgia", year: "2006", production: "TV Globo", image: "/images/projetos/galeria/clara-e-o-chuveiro-do-tempo/01.webp" },
+  { slug: "por-toda-a-minha-vida", title: "Por Toda a Minha Vida", category: "tv", tvGroup: "dramaturgia", year: "2006", production: "TV Globo", image: "/images/projetos/galeria/por-toda-a-minha-vida/01.webp" },
 
   // Programas & especiais
   { slug: "quando-voce-acredita-existe", title: "Quando Você Acredita, Existe", category: "tv", tvGroup: "programas", format: "Especial de fim de ano", year: "2019", production: "TV Globo", image: "/images/projetos/quando-voce-acredita-existe.webp" },
   { slug: "meu-filho-nunca-faria-isso", title: "Meu Filho Nunca Faria Isso", category: "tv", tvGroup: "programas", format: "Quadro do Fantástico", year: "2019", production: "TV Globo", image: "/images/projetos/meu-filho-nunca-faria-isso.webp" },
   { slug: "vai-fazer-o-que", title: "Vai Fazer o Quê?", category: "tv", tvGroup: "programas", format: "Quadro do Fantástico", year: "2016–2018", production: "TV Globo", image: "/images/projetos/vai-fazer-o-que.webp" },
   { slug: "zorra-total", title: "Zorra Total", category: "tv", tvGroup: "programas", year: "2011–2013", production: "TV Globo", image: "/images/projetos/zorra-total.webp" },
-  { slug: "as-aventuras-do-didi", title: "As Aventuras do Didi", category: "tv", tvGroup: "programas", year: "2010–2011", production: "TV Globo", image: u("1546872006-42c78c0ccb29") },
-  { slug: "tv-globinho", title: "TV Globinho", category: "tv", tvGroup: "programas", year: "2009–2011", production: "TV Globo", image: u("1695213484783-bb55b01adf34") },
+  { slug: "as-aventuras-do-didi", title: "As Aventuras do Didi", category: "tv", tvGroup: "programas", year: "2010–2011", production: "TV Globo", image: "/images/projetos/galeria/as-aventuras-do-didi/01.webp" },
+  { slug: "tv-globinho", title: "TV Globinho", category: "tv", tvGroup: "programas", year: "2009–2011", production: "TV Globo", image: "/images/projetos/galeria/tv-globinho/01.webp" },
   { slug: "tv-xuxa", title: "TV Xuxa", category: "tv", tvGroup: "programas", year: "2005–2008", production: "TV Globo", image: "/images/projetos/tv-xuxa.webp" },
   { slug: "linha-direta", title: "Linha Direta e Linha Direta Justiça", category: "tv", tvGroup: "programas", year: "2006–2007", production: "TV Globo", image: "/images/projetos/linha-direta.webp" },
   { slug: "cena-aberta", title: "Cena Aberta", category: "tv", tvGroup: "programas", year: "2003", production: "TV Globo / Casa de Cinema de Porto Alegre", image: "/images/projetos/cena-aberta.webp" },
   { slug: "caca-talentos", title: "Caça Talentos", category: "tv", tvGroup: "programas", year: "1997–1998", production: "TV Globo", image: "/images/projetos/caca-talentos.webp" },
   { slug: "tempero-de-familia", title: "Tempero de Família – Café da Manhã", category: "tv", tvGroup: "programas", year: "2020", image: u("1604073788733-f01b27fe34cd") },
-  { slug: "vilas-que-amamos", title: "Vilãs que Amamos", category: "tv", tvGroup: "programas", year: "2019", platform: "Canal VIVA", image: u("1580518337843-f959e992563b") },
+  { slug: "vilas-que-amamos", title: "Vilãs que Amamos", category: "tv", tvGroup: "programas", year: "2019", platform: "Canal VIVA", image: "/images/projetos/galeria/vilas-que-amamos/01.webp" },
   { slug: "sem-malas", title: "Sem Malas", category: "tv", tvGroup: "programas", format: "Projeto-piloto", year: "2011–2013", production: "Independente", image: u("1777146464379-c527ae8c92f0") },
   { slug: "expo-food", title: "Expo Food", category: "tv", tvGroup: "programas", year: "2011", image: u("1762291629616-3e2c044c79a0") },
   { slug: "fashion-business", title: "Fashion Business", category: "tv", tvGroup: "programas", year: "2011", image: u("1529229504105-4ea795dcbf59") },
@@ -779,6 +803,20 @@ export const youtubeId = (url: string) => url.match(/(?:v=|youtu\.be\/)([\w-]{11
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 export const byCategory = (c: Category) => projects.filter((p) => p.category === c);
 
+/** Longa ou curta-metragem, pelo formato; undefined para o que não é filme. */
+export type FilmKind = "longa" | "curta";
+export const filmKind = (p: Project): FilmKind | undefined =>
+  p.format === "Curta-metragem" ? "curta" : p.format === "Longa-metragem" ? "longa" : undefined;
+export const filmGroups: { kind: FilmKind; title: string }[] = [
+  { kind: "longa", title: "Longas-metragens" },
+  { kind: "curta", title: "Curtas-metragens" },
+];
+/** Área do projeto; no cinema também diz se é longa ou curta (ex.: "Cinema · Curta"). */
+export const areaLabel = (p: Project) => {
+  const kind = p.category === "cinema" ? filmKind(p) : undefined;
+  return kind ? `${categories.cinema.label} · ${kind === "curta" ? "Curta" : "Longa"}` : categories[p.category].label;
+};
+
 /** Produções que passam na montagem da hero, em ordem. */
 export const heroReel = ["olga", "vai-que-cola-2", "depois-do-universo", "se-eu-fechar-os-olhos-agora", "segunda-chamada", "segundo-sol", "beleza-fatal"]
   .map((s) => getProject(s)!)
@@ -787,12 +825,12 @@ export const heroReel = ["olga", "vai-que-cola-2", "depois-do-universo", "se-eu-
 /** Mini bio enviada pela cliente; o PDF em /public (miniBioPdf) foi gerado com este mesmo texto. */
 export const miniBio = [
   "Formada em Artes Cênicas e Pedagogia, pós-graduada em Direção para Teledramaturgia e pós-graduanda em Criação de Conteúdos Digitais. Diretora de elenco há 30 anos.",
-  "Autora dos livros 111 Monólogos Originais para Atores Contemporâneos (2021) e 111 Monólogos Originais para Jovens Atores Contemporâneos (2024).",
-  "Integrou por 18 anos a equipe de produtores de elenco da TV Globo, atuando em novelas como Segundo Sol, Rock Story, Babilônia, Joia Rara e Senhora do Destino, além dos programas Zorra Total, TV Xuxa, Linha Direta e o especial Cena Aberta.",
-  "Ainda na emissora, foi responsável pela pesquisa e montagem de elenco de séries como Segunda Chamada, Aruanas, Nada Será Como Antes e Se Eu Fechar os Olhos Agora, indicada ao 47º Emmy Internacional.",
-  "Selecionou e preparou o elenco da novela angolana Reviravolta, a convite da Televisão Pública de Angola (TPA). No cinema, trabalhou em O Último Cine Drive-In, A Floresta que se Move, Vestido pra Casar e Olga. Seus longas mais recentes foram Rio de Sangue (dir. Gustavo Bonafé), Sexa (dir. Glória Pires), O Gênio do Crime (dir. Lipe Binder) e Cacilda Becker em Cena Aberta (dir. Juli Moraes), ainda sem data de lançamento.",
-  "No teatro, atuou nas montagens de O Leão no Inverno, Rio + Brasil: O Nosso Musical, Iron: O Homem da Máscara de Ferro (dir. Ulysses Cruz), Cinderella (Moeller & Botelho) e Clube da Esquina: Os Sonhos Não Envelhecem (dir. Dennis Carvalho). Em 2026, foi responsável pelos elencos de Susi, o Musical (dir. Ulysses Cruz) e Meu Filho é um Musical (dir. João Fonseca), sobre a trajetória do humorista Paulo Gustavo.",
-  "Para o streaming: Dom de Iludir (Netflix), Beleza Fatal (HBO Max), Depois do Universo e Vizinhos (Netflix), Da Mood (RTP), Vidas Bandidas e Passinho – o Ritmo dos Sonhos (Disney+), entre outros projetos ainda inéditos.",
+  "Autora dos livros **111 Monólogos Originais para Atores Contemporâneos** (2021) e **111 Monólogos Originais para Jovens Atores Contemporâneos** (2024).",
+  "Integrou por 18 anos a equipe de produtores de elenco da TV Globo, atuando em novelas como **Segundo Sol**, **Rock Story**, **Babilônia**, **Joia Rara** e **Senhora do Destino**, além dos programas **Zorra Total**, **TV Xuxa**, **Linha Direta** e o especial **Cena Aberta**.",
+  "Ainda na emissora, foi responsável pela pesquisa e montagem de elenco de séries como **Segunda Chamada**, **Aruanas**, **Nada Será Como Antes** e **Se Eu Fechar os Olhos Agora**, indicada ao 47º Emmy Internacional.",
+  "Selecionou e preparou o elenco da novela angolana **Reviravolta**, a convite da Televisão Pública de Angola (TPA). No cinema, trabalhou em **O Último Cine Drive-In**, **A Floresta que se Move**, **Vestido pra Casar** e **Olga**. Seus longas mais recentes foram **Rio de Sangue** (dir. Gustavo Bonafé), **Sexa** (dir. Glória Pires), **O Gênio do Crime** (dir. Lipe Binder) e **Cacilda Becker em Cena Aberta** (dir. Juli Moraes), ainda sem data de lançamento.",
+  "No teatro, atuou nas montagens de **O Leão no Inverno**, **Rio + Brasil: O Nosso Musical**, **Iron: O Homem da Máscara de Ferro** (dir. Ulysses Cruz), **Cinderella** (Moeller & Botelho) e **Clube da Esquina: Os Sonhos Não Envelhecem** (dir. Dennis Carvalho). Em 2026, foi responsável pelos elencos de **Susi, o Musical** (dir. Ulysses Cruz) e **Meu Filho é um Musical** (dir. João Fonseca), sobre a trajetória do humorista Paulo Gustavo.",
+  "Para o streaming: **Dom de Iludir** (Netflix), **Beleza Fatal** (HBO Max), **Depois do Universo** e **Vizinhos** (Netflix), **Da Mood** (RTP), **Vidas Bandidas** e **Passinho – o Ritmo dos Sonhos** (Disney+), entre outros projetos ainda inéditos.",
 ];
 export const miniBioPdf = "/mini-bio-vanessa-veiga.pdf";
 
@@ -802,21 +840,15 @@ export const miniBioPdf = "/mini-bio-vanessa-veiga.pdf";
  */
 export const checkout = {
   shipping: 15,
-  holder: "Vanessa Veiga Produções Artísticas LTDA",
-  cnpj: "00.000.000/0001-00",
-  bank: "Banco Exemplo S.A. (000)",
-  agency: "0001",
-  account: "123456-7",
-  pixKey: "00.000.000/0001-00",
-  /** Pix copia e cola ilustrativo (não é um código válido) */
-  pixCode:
-    "00020126580014BR.GOV.BCB.PIX0136ficticio-vanessa-veiga-0000-livros5204000053039865802BR5925VANESSA VEIGA PRODUCOES6009SAO PAULO62070503***6304ABCD",
+  /** Chave Pix da Vanessa (e-mail); o pagamento cai direto na conta dela */
+  pixKey: "conteudo@vanessaveigaworking.com",
+  /** Nome e cidade do recebedor no BR Code (sem acento; até 25 e 15 caracteres) */
+  pixName: "Vanessa Veiga",
+  pixCity: "Rio de Janeiro",
 };
 
 export const contact = {
-  email: "vveiga@contato.com.br",
-  phone: "+55 88 96543-8765",
-  phoneHref: "tel:+5588965438765",
+  email: "elenco@vanessaveigaworking.com",
   instagram: "https://www.instagram.com/vanessaveigaworking/",
   instagramHandle: "@vanessaveigaworking",
   imdb: "https://www.imdb.com/pt/name/nm3706431/",
@@ -836,6 +868,7 @@ export const process = [
   { n: "03", title: "Seleção de talentos", text: "Identificação de intérpretes considerando as exigências artísticas e técnicas da produção.", image: u("1594211185595-f42d6b758ab9") },
   { n: "04", title: "Direção de testes", text: "Condução de testes de elenco para avaliar interpretações, possibilidades e conexões com os personagens.", image: u("1644718847151-fff2271484a1") },
   { n: "05", title: "Escalação de elenco", text: "Composição do elenco de acordo com as especificidades narrativas, técnicas e artísticas de cada projeto.", image: u("1550026593-f369f98df0af") },
+  { n: "06", title: "Consultoria de elenco", text: "Avaliação, orientação e adequação de talentos para projetos. A concepção do “cartaz” que apresenta e vende a obra.", image: u("1534528741775-53994a69daeb") },
 ];
 
 export type Review = {
@@ -887,7 +920,10 @@ export type Book = {
   tone: string;
 };
 
-export const books: Book[] = [
+/** Preço único de todos os livros (o frete fixo fica em checkout.shipping). */
+export const bookPrice = "R$ 85,40";
+
+const bookList: Book[] = [
   {
     slug: "111-monologos-originais-para-atores-contemporaneos",
     title: "111 Monólogos Originais para Atores Contemporâneos (Volume 1)",
@@ -911,7 +947,7 @@ export const books: Book[] = [
     isbn13: "978-9893702949",
     weight: "340 g",
     dimensions: "16 × 1,4 × 24 cm",
-    cover: "/images/livros/111-monologos-atores-capa.webp",
+    cover: "/images/livros/111-monologos-atores-capa-2026.webp",
     tone: "#141414",
     reviews: [
       { name: "Marcus", rating: 5, date: "2025-04-02", title: "Livro obrigatório para quem quer praticar a arte da interpretação", text: "Amei o livro!!", source: "Amazon", verified: true },
@@ -983,7 +1019,7 @@ export const books: Book[] = [
     isbn13: "978-9893752920",
     weight: "620 g",
     dimensions: "16 × 1,6 × 24 cm",
-    cover: "/images/livros/111-monologos-jovens-atores-capa.webp",
+    cover: "/images/livros/111-monologos-jovens-atores-capa-2026.webp",
     tone: "#5c1220",
   },
   {
@@ -991,10 +1027,13 @@ export const books: Book[] = [
     title: "11 Monólogos para Quem Tem Pressa (Volume 1)",
     description: "Com versões em inglês.",
     contents: "11 monólogos, com versões em inglês",
-    cover: "/images/livros/11-monologos-para-quem-tem-pressa-capa.webp",
+    format: "E-book",
+    cover: "/images/livros/11-monologos-para-quem-tem-pressa-capa-2026.webp",
     tone: "#f5c400",
   },
 ];
+
+export const books: Book[] = bookList.map((b) => ({ price: bookPrice, ...b }));
 
 export const getBook = (slug: string) => books.find((b) => b.slug === slug);
 

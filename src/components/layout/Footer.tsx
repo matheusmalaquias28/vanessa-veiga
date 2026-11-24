@@ -55,9 +55,6 @@ export function Footer() {
             <a href={`mailto:${contact.email}`} className="block font-light transition-colors hover:text-crimson">
               {contact.email}
             </a>
-            <a href={contact.phoneHref} className="mt-2 block font-light transition-colors hover:text-crimson">
-              {contact.phone}
-            </a>
             <div className="mt-6 flex gap-5">
               <a href={contact.instagram} target="_blank" rel="noreferrer" className="font-light transition-colors hover:text-crimson">
                 Instagram

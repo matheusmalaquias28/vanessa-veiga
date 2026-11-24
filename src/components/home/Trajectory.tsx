@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { categories, projects, type Project } from "@/lib/content";
+import { areaLabel, projects, type Project } from "@/lib/content";
 import { SplitReveal } from "../ui/motion";
 
 const rowA = projects.filter((_, i) => i % 2 === 0).slice(0, 9);
@@ -27,7 +27,7 @@ function Still({ p, tall }: { p: Project; tall?: boolean }) {
       <span className="absolute bottom-3 left-4 right-4 translate-y-1 text-paper transition-transform duration-500 group-hover:translate-y-0">
         <span className="block text-sm font-medium leading-tight">{p.title.split(":")[0]}</span>
         <span className="block text-[0.6875rem] font-light text-paper/70">
-          {categories[p.category].label}
+          {areaLabel(p)}
           {p.year ? ` · ${p.year}` : ""}
         </span>
       </span>

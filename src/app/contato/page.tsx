@@ -54,7 +54,6 @@ export default function ContatoPage() {
 
           <FadeUp immediate delay={0.35} className="mt-20">
             <BigLink href={`mailto:${contact.email}`} label="E-mail" value={contact.email} />
-            <BigLink href={contact.phoneHref} label="Telefone" value={contact.phone} />
             <BigLink href={contact.instagram} label="Instagram" value={contact.instagramHandle} />
             <BigLink href={contact.imdb} label="IMDb" value="Vanessa Veiga" />
           </FadeUp>

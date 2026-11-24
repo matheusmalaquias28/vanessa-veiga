@@ -242,9 +242,6 @@ export function Chrome() {
                 <a href={`mailto:${contact.email}`} tabIndex={open ? 0 : -1} className="block font-light hover:text-crimson">
                   {contact.email}
                 </a>
-                <a href={contact.phoneHref} tabIndex={open ? 0 : -1} className="block font-light hover:text-crimson">
-                  {contact.phone}
-                </a>
               </div>
             </div>
           </div>

@@ -48,7 +48,9 @@ export function VideoReveal() {
       const mm = gsap.matchMedia();
       mm.add({ desktop: "(min-width: 1024px)", mobile: "(max-width: 1023.98px)" }, (ctx) => {
         const { desktop } = ctx.conditions as { desktop: boolean };
-        const start = desktop ? "inset(24% 30% 24% 30%)" : "inset(34% 8% 34% 8%)";
+        const media = q(".vr-media")[0] as HTMLElement;
+        // começa com o vídeo inteiro (16:9) ocupando essa fração da largura da tela
+        const startWidth = desktop ? 0.42 : 0.86;
         gsap
           .timeline({
             scrollTrigger: {
@@ -60,8 +62,11 @@ export function VideoReveal() {
               invalidateOnRefresh: true,
             },
           })
-          .fromTo(q(".vr-frame"), { clipPath: start }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut" })
-          .fromTo(q(".vr-media"), { scale: 1.25 }, { scale: 1, ease: "power2.inOut" }, 0)
+          .fromTo(
+            media,
+            { scale: () => (startWidth * window.innerWidth) / media.offsetWidth },
+            { scale: 1, ease: "power2.inOut" },
+          )
           .fromTo(q(".vr-ui"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.75);
       });
       return () => mm.revert();
@@ -125,8 +130,9 @@ export function VideoReveal() {
 
   return (
     <div ref={root} data-theme="light" className="relative h-[100svh] overflow-hidden bg-canvas">
-      <div data-theme="dark" className="vr-frame absolute inset-0 bg-ink" style={{ clipPath: "inset(30% 25% 30% 25%)" }}>
-        <div className="vr-media absolute inset-0">
+      <div data-theme="dark" className="vr-frame absolute inset-0 flex items-center justify-center">
+        {/* bloco 16:9 que cobre a tela no tamanho final; o scroll só muda a escala, sem cortar o vídeo */}
+        <div className="vr-media relative aspect-video w-[max(100vw,177.78svh)] shrink-0 bg-ink will-change-transform">
           {poster < POSTERS.length && (
             <Image
               key={POSTERS[poster]}
@@ -139,7 +145,7 @@ export function VideoReveal() {
             />
           )}
           {load && (
-            // cobre a tela em 16:9 sem faixas pretas; pointer-events-none mantém o scroll suave
+            // preenche o bloco 16:9; pointer-events-none mantém o scroll suave
             <iframe
               ref={iframe}
               src={EMBED}
@@ -150,7 +156,7 @@ export function VideoReveal() {
                 forceQuality();
                 setTimeout(() => setPlaying(true), 900);
               }}
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[max(100svh,56.25vw)] w-[max(100vw,177.78svh)] -translate-x-1/2 -translate-y-1/2 border-0"
+              className="pointer-events-none absolute inset-0 size-full border-0"
             />
           )}
         </div>

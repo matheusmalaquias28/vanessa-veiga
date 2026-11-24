@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, type Project } from "@/lib/content";
+import { areaLabel, type Project } from "@/lib/content";
 
 export function ProjectCard({
   project: p,
@@ -21,7 +21,7 @@ export function ProjectCard({
   const usePoster = poster && !!p.heroPoster;
   // pôster vertical só no modo pôster (3:4); nos demais cards, a imagem horizontal sem cortes
   const src = usePoster ? p.heroPoster! : p.image;
-  const meta = [showCategory ? categories[p.category].label : p.format, p.year].filter(Boolean).join(" · ");
+  const meta = [showCategory ? areaLabel(p) : p.format, p.year].filter(Boolean).join(" · ");
   return (
     <Link href={`/projetos/${p.slug}`} className={`group block ${className}`}>
       <div className={`relative overflow-hidden bg-ink-soft ${usePoster ? "aspect-[3/4]" : aspect}`}>

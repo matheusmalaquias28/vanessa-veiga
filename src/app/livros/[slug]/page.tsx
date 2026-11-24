@@ -6,7 +6,7 @@ import { BuyModal } from "@/components/books/BuyModal";
 import { Stars } from "@/components/books/Stars";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { FadeUp } from "@/components/ui/motion";
-import { bookRating, books, getBook } from "@/lib/content";
+import { bookRating, books, checkout, getBook } from "@/lib/content";
 
 export function generateStaticParams() {
   return books.map((b) => ({ slug: b.slug }));
@@ -47,6 +47,16 @@ export default async function BookPage({ params }: PageProps<"/livros/[slug]">) 
     ...(b.language === "Português" ? { inLanguage: "pt" } : {}),
     ...(b.pages ? { numberOfPages: b.pages } : {}),
     ...(b.isbn13 ? { isbn: b.isbn13.replace(/-/g, "") } : {}),
+    ...(b.price
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: b.price.replace(/[^\d,]/g, "").replace(",", "."),
+            priceCurrency: "BRL",
+            availability: "https://schema.org/InStock",
+          },
+        }
+      : {}),
     ...(rating
       ? { aggregateRating: { "@type": "AggregateRating", ratingValue: rating.average, reviewCount: rating.count, bestRating: 5 } }
       : {}),
@@ -94,7 +104,16 @@ export default async function BookPage({ params }: PageProps<"/livros/[slug]">) 
           </div>
 
           <div className="mt-10 border-t border-ink/15 pt-8">
-            {b.price && <p className="mb-5 text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold tracking-tight">{b.price}</p>}
+            {b.price && (
+              <div className="mb-5">
+                <p className="text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold tracking-tight">{b.price}</p>
+                <p className="mt-1 text-sm font-light text-ink/60">
+                  {b.format === "E-book"
+                    ? "E-book enviado por e-mail, sem frete"
+                    : `+ frete fixo de ${checkout.shipping.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} para todo o Brasil`}
+                </p>
+              </div>
+            )}
             {b.buyUrl ? (
               <a
                 href={b.buyUrl}
@@ -106,7 +125,7 @@ export default async function BookPage({ params }: PageProps<"/livros/[slug]">) 
                 <span aria-hidden>→</span>
               </a>
             ) : (
-              <BuyModal book={{ title: b.title, cover: b.cover, price: b.price, tone: b.tone }} />
+              <BuyModal book={{ title: b.title, cover: b.cover, price: b.price, tone: b.tone, digital: b.format === "E-book" }} />
             )}
           </div>
 

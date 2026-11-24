@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Gallery } from "@/components/projects/Gallery";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { FadeUp, RevealImage, SplitReveal } from "@/components/ui/motion";
-import { byCategory, categories, getProject, outletOf, projectLines, projects, youtubeId } from "@/lib/content";
+import { byCategory, categories, filmKind, getProject, outletOf, projectLines, projects, youtubeId } from "@/lib/content";
+import { galleries } from "@/lib/galleries";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -33,10 +35,16 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
   const siblings = byCategory(p.category);
   const idx = siblings.findIndex((s) => s.slug === p.slug);
   const next = siblings[(idx + 1) % siblings.length];
-  const related = siblings.filter((s) => s.slug !== p.slug && s.slug !== next.slug).slice(0, 3);
+  // relacionados do mesmo tipo primeiro (longa com longa, curta com curta)
+  const kind = filmKind(p);
+  const related = siblings
+    .filter((s) => s.slug !== p.slug && s.slug !== next.slug)
+    .sort((a, b) => Number(filmKind(b) === kind) - Number(filmKind(a) === kind))
+    .slice(0, 3);
 
   const videos = [...(p.trailer && youtubeId(p.trailer) ? [p.trailer] : []), ...(p.videos ?? [])];
-  const hasMedia = videos.length > 0 || !!p.press || !!p.curiosities;
+  const gallery = galleries[p.slug];
+  const hasMedia = videos.length > 0 || !!p.press || !!p.curiosities || !!gallery;
 
   const sheet = [
     ["Categoria", [cat.label, p.format].filter(Boolean).join(" / ")],
@@ -124,6 +132,13 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
             )}
           </div>
         </div>
+
+        {gallery && (
+          <div className="mt-28">
+            <p className="eyebrow mb-8 border-t border-ink/15 pt-6 text-stone-deep">Galeria</p>
+            <Gallery photos={gallery} title={p.title} />
+          </div>
+        )}
 
         {videos.length > 0 && (
           <div className="mt-28">

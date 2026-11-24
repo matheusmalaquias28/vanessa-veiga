@@ -24,15 +24,18 @@ export function BookCover({
 
   if (book.cover) {
     return (
-      <div className={`relative aspect-[4/5] overflow-hidden bg-[#ebebeb] ${className}`}>
-        <Image
-          src={book.cover}
-          alt={`Capa de ${book.title}`}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className={`object-cover ${motion} ${hover ? "group-hover:scale-[1.03]" : ""}`}
-        />
+      <div className={`relative grid aspect-[4/5] place-items-center overflow-hidden bg-paper-deep ${className}`}>
+        {/* capa chapada inteira, sem recorte, com sombra de objeto */}
+        <div className="relative h-[78%] w-[78%]">
+          <Image
+            src={book.cover}
+            alt={`Capa de ${book.title}`}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className={`object-contain drop-shadow-[18px_24px_28px_rgba(20,20,20,0.35)] ${motion} ${hover ? "group-hover:-translate-y-2" : ""}`}
+          />
+        </div>
       </div>
     );
   }
