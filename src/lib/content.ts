@@ -17,6 +17,8 @@ export type Project = {
   /** Subgrupo usado apenas na página de TV */
   tvGroup?: "dramaturgia" | "programas";
   year?: string;
+  /** Ano usado só para ordenar, quando a ficha não traz ano (não aparece no site) */
+  sortYear?: number;
   production?: string;
   platform?: string;
   direction?: string;
@@ -54,9 +56,10 @@ const u = (id: string, w = 2000) =>
 
 export const portraits = {
   hero: "/images/vanessa/retrato-hero.webp",
-  about: u("1515138692129-197a2c608cfd"),
+  about: "/images/vanessa/retrato-sobre.webp",
   aboutAlt: u("1533392151650-269f96231f65"),
   contact: "/images/vanessa/retrato-contato.webp",
+  menuAbout: "/images/vanessa/retrato-menu-sobre.webp",
 };
 
 export const categories: Record<
@@ -67,6 +70,8 @@ export const categories: Record<
     tagline: string;
     cta: string;
     image: string;
+    /** Enquadramento da imagem quando a moldura corta (object-position) */
+    imageFocus?: string;
     tone: string;
     ink: "light" | "dark";
   }
@@ -94,7 +99,8 @@ export const categories: Record<
     href: "/projetos/teatro",
     tagline: "A presença, a emoção e a força de cada interpretação.",
     cta: "Explorar teatro",
-    image: u("1585699324551-f6c309eedeca"),
+    image: "/images/areas/teatro.webp",
+    imageFocus: "object-[50%_12%]",
     tone: "#5c1220",
     ink: "light",
   },
@@ -328,7 +334,9 @@ const projectList: Project[] = [
     format: "Série",
     year: "2026",
     platform: "Netflix",
-    image: u("1540076156429-35ffe82b7870"),
+    direction: "Mauro Mendonça Filho",
+    role: "Direção de elenco, com Bruna Bueno",
+    image: "/images/projetos/dom-de-iludir.webp",
   },
   {
     slug: "el-encargado",
@@ -364,6 +372,7 @@ const projectList: Project[] = [
   },
   {
     slug: "iron-o-homem-da-mascara-de-ferro",
+    sortYear: 2023, // temporada de 2023, pelas matérias
     title: "Iron: O Homem da Máscara de Ferro",
     category: "teatro",
     format: "Musical",
@@ -424,7 +433,7 @@ const projectList: Project[] = [
     format: "Série",
     year: "2019",
     production: "TV Globo / O2",
-    image: u("1638472432243-901591666239"),
+    image: "/images/projetos/segunda-chamada-capa.webp",
     heroImage: "/images/projetos/segunda-chamada.webp",
     heroInsetImage: "/images/projetos/posters/segunda-chamada.webp",
     heroPoster: "/images/projetos/posters/full/segunda-chamada.webp",
@@ -472,7 +481,7 @@ const projectList: Project[] = [
     format: "Minissérie",
     year: "2017–2018",
     production: "TV Globo",
-    image: u("1496156555893-ce6408188e2c"),
+    image: "/images/projetos/se-eu-fechar-os-olhos-agora-capa.webp",
     heroImage: "/images/projetos/se-eu-fechar-os-olhos-agora.webp",
     heroInsetImage: "/images/projetos/posters/se-eu-fechar-os-olhos-agora.webp",
     heroPoster: "/images/projetos/posters/full/se-eu-fechar-os-olhos-agora.webp",
@@ -737,11 +746,50 @@ const projectDetails: Record<string, Partial<Project>> = {
   },
 };
 
+/**
+ * Ordem do portfólio (fichas de Vanessa), usada para desempatar projetos do mesmo ano.
+ * Projetos fora da lista vêm depois dos listados no mesmo ano.
+ */
+const portfolioOrder = [
+  // cinema
+  "o-genio-do-crime", "rio-de-sangue", "sexa", "cacilda-becker-em-cena-aberta", "vai-que-cola-2", "vestido-pra-casar",
+  "jovens-polacas", "christabel", "o-ultimo-cine-drive-in", "dia-de-preto", "olga",
+  // streaming
+  "dom-de-iludir", "beleza-fatal", "el-encargado", "vidas-bandidas", "no-ano-que-vem", "passinho",
+  "depois-do-universo", "vizinhos", "da-mood",
+  // teatro
+  "sarah-bernhardt-em-sao-paulo", "meu-filho-e-um-musical", "susi-o-musical", "perfeita",
+  "iron-o-homem-da-mascara-de-ferro", "clube-da-esquina", "o-leao-no-inverno", "rio-mais-brasil", "cinderella",
+  // tv · dramaturgia
+  "segunda-chamada", "aruanas", "segundo-sol", "se-eu-fechar-os-olhos-agora", "rock-story", "nada-sera-como-antes",
+  "babilonia", "malhacao", "acampamento-de-ferias-iii", "acampamento-de-ferias-ii", "clara-e-o-chuveiro-do-tempo",
+  "por-toda-a-minha-vida",
+  // tv · programas
+  "tempero-de-familia", "quando-voce-acredita-existe", "meu-filho-nunca-faria-isso", "vilas-que-amamos",
+  "vai-fazer-o-que", "zorra-total", "sem-malas", "as-aventuras-do-didi", "tv-globinho", "expo-food",
+  "fashion-business", "tv-xuxa", "linha-direta", "band-folia", "cena-aberta", "caca-talentos",
+];
+
+/** Ano mais recente do projeto (ex.: "1998, 2009, 2013–2014" → 2014). */
+export const latestYear = (p: Project) =>
+  p.sortYear ?? Math.max(0, ...(p.year?.match(/\d{4}/g) ?? []).map(Number));
+
+const orderIndex = (slug: string) => {
+  const i = portfolioOrder.indexOf(slug);
+  return i === -1 ? portfolioOrder.length : i;
+};
+
+/** Do mais recente para o mais antigo. */
+export const byRecency = (a: Project, b: Project) =>
+  latestYear(b) - latestYear(a) || orderIndex(a.slug) - orderIndex(b.slug);
+
 /** Produções com material oficial da hero usam esse banner no lugar da foto provisória. */
-export const projects: Project[] = projectList.map((p) => {
-  const merged = { ...p, ...projectDetails[p.slug] };
-  return merged.heroImage ? { ...merged, image: merged.heroImage } : merged;
-});
+export const projects: Project[] = projectList
+  .map((p) => {
+    const merged = { ...p, ...projectDetails[p.slug] };
+    return merged.heroImage ? { ...merged, image: merged.heroImage } : merged;
+  })
+  .sort(byRecency);
 
 /** Nome do veículo a partir do endereço da matéria/vídeo. */
 const outlets: Record<string, string> = {

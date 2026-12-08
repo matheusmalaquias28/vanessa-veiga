@@ -20,7 +20,6 @@ export default function CinemaPage() {
         ),
         text: "Uma seleção de longas e curtas-metragens que fazem parte da trajetória de Vanessa Veiga na direção de elenco.",
         subtext: "Histórias, interpretações e encontros que contribuem para construir o universo de cada filme.",
-        featured: ["olga", "vai-que-cola-2", "jovens-polacas"],
       }}
     />
   );

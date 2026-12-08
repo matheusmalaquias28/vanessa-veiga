@@ -19,8 +19,6 @@ export default function StreamingPage() {
           </>
         ),
         text: "Uma seleção de filmes e séries desenvolvidos para plataformas de streaming, com narrativas que exploram diferentes universos, personagens e linguagens.",
-        wide: "beleza-fatal",
-        featured: ["depois-do-universo", "vizinhos", "vidas-bandidas", "no-ano-que-vem"],
         closing: {
           title: "Cada nova tela abre espaço para novas histórias.",
           cta: "Explore também os projetos para televisão",

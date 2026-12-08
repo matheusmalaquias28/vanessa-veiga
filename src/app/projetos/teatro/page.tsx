@@ -12,6 +12,7 @@ export default function TeatroPage() {
     <AreaPage
       config={{
         category: "teatro",
+        cover: "/images/projetos/clube-da-esquina.webp",
         dark: true,
         headline: (
           <>
@@ -19,8 +20,6 @@ export default function TeatroPage() {
           </>
         ),
         text: "No teatro, a presença transforma cada interpretação em uma experiência única. Conheça os espetáculos que fazem parte da trajetória de Vanessa Veiga na direção de elenco.",
-        wide: "clube-da-esquina",
-        featured: ["iron-o-homem-da-mascara-de-ferro", "perfeita"],
         closing: {
           title: "No palco, cada escolha encontra o público em tempo real.",
           cta: "Conhecer outros trabalhos",

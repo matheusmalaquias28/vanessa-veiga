@@ -12,6 +12,9 @@ export default function TelevisaoPage() {
     <AreaPage
       config={{
         category: "tv",
+        cover: "/images/projetos/segunda-chamada-capa.webp",
+        coverFocus: "object-[50%_0%]",
+        coverLowered: true,
         headline: (
           <>
             Histórias que atravessam <span className="serif-accent">gerações.</span>
@@ -20,7 +23,6 @@ export default function TelevisaoPage() {
         text: "Da dramaturgia aos programas de televisão, uma trajetória marcada por diferentes formatos, personagens e produções que fizeram parte da televisão brasileira.",
         subtext:
           "A experiência de Vanessa na televisão abrange novelas, séries, programas e produções especiais, contemplando diferentes gêneros e perfis artísticos.",
-        featured: ["segunda-chamada", "aruanas", "segundo-sol", "rock-story"],
       }}
     />
   );

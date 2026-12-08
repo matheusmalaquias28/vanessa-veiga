@@ -101,7 +101,6 @@ export function Hero() {
               ],
             }, at)
               .fromTo(frame.querySelector("img"), { scale: 1.35 }, { scale: 1.08, duration: 1.3, ease: "cine" }, at)
-              .fromTo(frame.querySelectorAll(".hr-label > *"), { yPercent: 110 }, { yPercent: 0, duration: 0.6, stagger: 0.05, ease: "cine" }, at + 0.2)
               .set(q(".hr-count"), { textContent: String(i + 1).padStart(2, "0") }, at + 0.2);
           });
         } else {
@@ -176,12 +175,6 @@ export function Hero() {
         <div key={p.slug} className="hr-frame absolute inset-0" style={{ clipPath: HIDDEN, zIndex: i + 1 }}>
           <FrameImage p={p} eager={i < 2} />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-ink/30" />
-          <div className="hr-label absolute bottom-[12vh] left-5 overflow-hidden md:left-10">
-            <p className="eyebrow mb-3 block text-paper/70">
-              {categories[p.category].label} {p.year ? `· ${p.year}` : ""}
-            </p>
-            <p className="display block pb-[0.18em] text-[clamp(3rem,10vw,11rem)]">{p.title.split(":")[0]}</p>
-          </div>
         </div>
       ))}
 
@@ -203,6 +196,9 @@ export function Hero() {
           />
         </div>
         <div className="hr-shade invisible absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10 lg:bg-gradient-to-r lg:from-ink/50 lg:via-transparent lg:to-transparent" />
+        <p className="absolute bottom-3 right-5 text-[0.5625rem] font-light tracking-wide text-paper/55 md:right-10">
+          Foto: Priscila Jammal
+        </p>
       </div>
 
       {/* recorte com troca de produções */}

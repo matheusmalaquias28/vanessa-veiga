@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
               {p.status === "em-desenvolvimento" ? " · Em desenvolvimento" : ""}
             </p>
           </FadeUp>
-          <SplitReveal as="h1" immediate className="display max-w-[16ch] text-[clamp(3rem,9vw,10.5rem)]">
+          <SplitReveal as="h1" immediate className="display max-w-[16ch] text-[clamp(2.1rem,6.3vw,7.35rem)]">
             {p.title}
           </SplitReveal>
         </div>
@@ -197,7 +197,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         {related.length > 0 && (
           <div className="mt-32">
             <div className="mb-10 flex items-end justify-between border-t border-ink/15 pt-6">
-              <h2 className="display text-[clamp(1.75rem,3vw,3rem)]">Mais em {cat.label.toLowerCase()}</h2>
+              <h2 className="display text-[clamp(1.225rem,2.1vw,2.1rem)]">Mais em {cat.label.toLowerCase()}</h2>
               <ArrowLink href={cat.href}>Ver todos</ArrowLink>
             </div>
             <div className="grid gap-8 sm:grid-cols-3">
@@ -213,7 +213,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
         <RevealImage src={next.image} alt="" parallax={0} className="!absolute inset-0" imgClassName="opacity-50 transition-opacity duration-700 group-hover:opacity-70" />
         <div className="absolute inset-0 flex flex-col justify-end px-5 pb-12 md:px-10 md:pb-16">
           <p className="eyebrow mb-4 text-paper/70">Próximo projeto</p>
-          <p className="display max-w-[18ch] text-[clamp(2.5rem,7vw,7.5rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4">
+          <p className="display max-w-[18ch] text-[clamp(1.75rem,4.9vw,5.25rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-4">
             {next.title}
           </p>
         </div>

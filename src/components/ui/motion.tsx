@@ -131,6 +131,8 @@ export function RevealImage({
   parallax = 10,
   priority,
   immediate = false,
+  natural = false,
+  hoverClassName = "",
 }: {
   src: string;
   alt: string;
@@ -141,6 +143,10 @@ export function RevealImage({
   parallax?: number;
   priority?: boolean;
   immediate?: boolean;
+  /** Moldura na proporção da própria imagem: mostra a foto inteira, sem cortes (desliga o parallax) */
+  natural?: boolean;
+  /** Classes de hover (ex.: zoom) num invólucro próprio: transições CSS no <img> brigam com a animação de entrada */
+  hoverClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -168,7 +174,7 @@ export function RevealImage({
       }
       tl.from(img, { scale: 1.25, duration: 1.8, ease: "cine" }, 0);
 
-      if (parallax) {
+      if (parallax && !natural) {
         gsap.fromTo(
           el.querySelector(".ri-par"),
           { yPercent: -parallax / 2 },
@@ -181,10 +187,26 @@ export function RevealImage({
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className ?? ""}`}>
-      {/* a sobra vertical só existe para o parallax; sem ele a imagem fica inteira na moldura */}
-      <div className={`ri-par absolute inset-x-0 ${parallax ? "-inset-y-[8%]" : "inset-y-0"}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`ri-img object-cover ${imgClassName}`} />
-      </div>
+      {natural ? (
+        <div className={hoverClassName}>
+          <Image
+            src={src}
+            alt={alt}
+            width={0}
+            height={0}
+            sizes={sizes}
+            priority={priority}
+            className={`ri-img block h-auto w-full ${imgClassName}`}
+          />
+        </div>
+      ) : (
+        /* a sobra vertical só existe para o parallax; sem ele a imagem fica inteira na moldura */
+        <div className={`ri-par absolute inset-x-0 ${parallax ? "-inset-y-[8%]" : "inset-y-0"}`}>
+          <div className={`absolute inset-0 ${hoverClassName}`}>
+            <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`ri-img object-cover ${imgClassName}`} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

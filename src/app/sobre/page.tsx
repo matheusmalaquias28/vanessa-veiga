@@ -36,7 +36,7 @@ export default function SobrePage() {
             <FadeUp immediate>
               <p className="eyebrow mb-8 text-stone-deep">Sobre Vanessa</p>
             </FadeUp>
-            <SplitReveal as="h1" immediate className="display max-w-[12ch] text-[clamp(3rem,6.8vw,8rem)]">
+            <SplitReveal as="h1" immediate className="display max-w-[12ch] text-[clamp(2.4rem,5.44vw,6.4rem)]">
               Um olhar que encontra histórias em <span className="serif-accent text-crimson">pessoas.</span>
             </SplitReveal>
             <FadeUp immediate delay={0.15} className="mt-6">
@@ -51,15 +51,20 @@ export default function SobrePage() {
               </p>
             </FadeUp>
           </div>
-          <RevealImage
-            src={portraits.about}
-            alt="Retrato de Vanessa Veiga"
-            priority
-            immediate
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="min-h-[80svh] lg:min-h-full"
-            imgClassName="grayscale"
-          />
+          <div className="relative">
+            <RevealImage
+              src={portraits.about}
+              alt="Retrato de Vanessa Veiga"
+              priority
+              immediate
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="min-h-[80svh] lg:!absolute lg:inset-0 lg:min-h-full"
+              imgClassName="grayscale object-[50%_25%]"
+            />
+            <p className="absolute bottom-3 right-5 text-[0.5625rem] font-light tracking-wide text-paper/70 md:right-10">
+              Foto: Priscila Jammal
+            </p>
+          </div>
         </div>
       </section>
 

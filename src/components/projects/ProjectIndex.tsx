@@ -12,8 +12,8 @@ const filters: { id: Filter; label: string }[] = [
   ...categoryOrder.map((c) => ({ id: c as Filter, label: c === "tv" ? "TV" : categories[c].label })),
 ];
 
-// destaques primeiro, depois a ordem do acervo
-const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+// do mais recente para o mais antigo (ordem já aplicada em `projects`)
+const ordered = projects;
 
 export function ProjectIndex() {
   const [filter, setFilter] = useState<Filter>("todos");
@@ -76,7 +76,7 @@ export function ProjectIndex() {
         <p className="text-xs font-light text-ink/60 tabular-nums">{count} produções</p>
       </div>
 
-      {/* colunas (masonry): cada imagem mantém o próprio formato, pôster vertical ou banner horizontal, sem cortes */}
+      {/* grade por linhas, do mais recente ao mais antigo (esquerda → direita); todos os cards em 16:9, imagem inteira */}
       <div ref={grid} className="space-y-16">
         {sections.map(
           (s) =>
@@ -88,10 +88,10 @@ export function ProjectIndex() {
                     <p className="text-xs font-light text-ink/60 tabular-nums">{s.items.length} produções</p>
                   </div>
                 )}
-                <div className="columns-1 gap-x-8 sm:columns-2 lg:columns-3">
+                <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                   {s.items.map((p) => (
-                    <div key={p.slug} data-flip-id={p.slug} className="pi-item mb-8 break-inside-avoid">
-                      <ProjectCard project={p} poster aspect="aspect-video" />
+                    <div key={p.slug} data-flip-id={p.slug} className="pi-item">
+                      <ProjectCard project={p} aspect="aspect-video" contain />
                     </div>
                   ))}
                 </div>

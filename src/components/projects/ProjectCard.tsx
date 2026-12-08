@@ -9,6 +9,7 @@ export function ProjectCard({
   showCategory = true,
   className = "",
   poster = false,
+  contain = false,
 }: {
   project: Project;
   aspect?: string;
@@ -17,6 +18,8 @@ export function ProjectCard({
   className?: string;
   /** Usa o pôster oficial (3:4) quando a produção tiver um */
   poster?: boolean;
+  /** Mostra a imagem inteira dentro da moldura, sem cortes */
+  contain?: boolean;
 }) {
   const usePoster = poster && !!p.heroPoster;
   // pôster vertical só no modo pôster (3:4); nos demais cards, a imagem horizontal sem cortes
@@ -30,7 +33,7 @@ export function ProjectCard({
           alt={p.title}
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
+          className={`${contain ? "object-contain" : "object-cover"} transition-transform duration-[1200ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]`}
         />
         <span className="absolute inset-0 bg-ink/0 transition-colors duration-700 group-hover:bg-ink/20" />
         {/* canto dobrado que aparece no hover */}
@@ -43,7 +46,7 @@ export function ProjectCard({
           <span className="eyebrow absolute left-3 top-3 bg-paper/90 px-2 py-1 text-[0.5625rem] text-ink">Em desenvolvimento</span>
         )}
       </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="text-lg font-semibold leading-tight tracking-tight md:text-xl">{p.title}</h3>
         {meta && <p className="shrink-0 text-xs font-light opacity-60">{meta}</p>}
       </div>

@@ -37,6 +37,27 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Sem palavras viúvas: títulos dividem as linhas por igual; textos corridos
+     evitam deixar uma palavra sozinha na última linha */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .display,
+  dt,
+  dd {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote,
+  figcaption,
+  label {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background: var(--color-crimson);
     color: var(--color-paper);

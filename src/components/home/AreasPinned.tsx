@@ -153,7 +153,7 @@ export function AreasPinned() {
                   alt=""
                   fill
                   sizes="100vw"
-                  className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+                  className={`object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] ${cat.imageFocus ?? ""}`}
                 />
               </div>
               <div className="ar-dim pointer-events-none absolute inset-0 bg-ink opacity-0" />

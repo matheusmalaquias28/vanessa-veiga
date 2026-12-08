@@ -12,12 +12,12 @@ import { getLenis } from "./SmoothScroll";
 import type { LinkEventDetail } from "./PageTransition";
 
 /** Uma imagem por item do menu (mesma ordem de `nav`): Início, Sobre, Projetos, Livros, Contato */
-const menuImages: { src: string; className?: string }[] = [
-  { src: portraits.hero, className: "object-[50%_0%] grayscale" },
-  { src: portraits.contact, className: "object-top grayscale" },
-  { src: categories.teatro.image, className: "grayscale" },
+const menuImages: { src: string; className?: string; credit?: string }[] = [
+  { src: portraits.hero, className: "object-[50%_0%] grayscale", credit: "Priscila Jammal" },
+  { src: portraits.menuAbout, className: "object-[50%_30%] grayscale", credit: "Priscila Jammal" },
+  { src: categories.teatro.image, className: `grayscale ${categories.teatro.imageFocus ?? ""}` },
   { src: books[0].cover!, className: "object-top grayscale" },
-  { src: portraits.contact, className: "object-top grayscale" },
+  { src: portraits.contact, className: "object-top grayscale", credit: "Sergio Santoian" },
 ];
 
 /** Cabeçalho fixo + menu em tela cheia */
@@ -260,6 +260,21 @@ export function Chrome() {
               />
             ))}
             <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/10 to-transparent" />
+            {/* base escura para o crédito ficar legível em fotos de fundo claro */}
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent" />
+            {menuImages.map(
+              ({ credit }, i) =>
+                credit && (
+                  <p
+                    key={i}
+                    className={`absolute bottom-4 right-10 text-[0.5625rem] font-light tracking-wide text-paper/90 [text-shadow:0_1px_4px_rgb(0_0_0/0.6)] transition-opacity duration-700 ${
+                      active === i ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    Foto: {credit}
+                  </p>
+                ),
+            )}
             <Tsuru className="absolute bottom-10 right-10 h-14 w-auto opacity-90" ink="var(--color-gold)" />
           </div>
         </div>
