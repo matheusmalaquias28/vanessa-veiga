@@ -23,7 +23,12 @@ export function SmoothScroll() {
     gsap.ticker.lagSmoothing(0);
 
     if (!intro.isReady()) lenis.stop();
-    const unsub = intro.subscribe(() => lenis.start());
+    // ao liberar a rolagem a barra vertical volta e a largura útil muda:
+    // recalcula os pins, senão eles ficam com a largura antiga e estouram na horizontal
+    const unsub = intro.subscribe(() => {
+      lenis.start();
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
 
     return () => {
       unsub();

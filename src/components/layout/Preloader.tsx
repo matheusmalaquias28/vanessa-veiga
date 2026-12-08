@@ -178,7 +178,7 @@ export function Preloader() {
   );
 
   return (
-    <div ref={root} className="preloader fixed inset-0 z-[100] cursor-pointer select-none" aria-hidden>
+    <div ref={root} className="preloader fixed inset-0 z-[100] cursor-pointer select-none overflow-hidden" aria-hidden>
       <div className="pl-half-a absolute inset-0 bg-ink [clip-path:polygon(0_0,100%_0,0_100%)] [margin:-1px]" />
       <div className="pl-half-b absolute inset-0 bg-ink [clip-path:polygon(100%_0,100%_100%,0_100%)] [margin:-1px]" />
 
