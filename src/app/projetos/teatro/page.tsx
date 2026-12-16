@@ -12,7 +12,7 @@ export default function TeatroPage() {
     <AreaPage
       config={{
         category: "teatro",
-        cover: "/images/projetos/clube-da-esquina.webp",
+        cover: "/images/projetos/teatro-hero.webp",
         dark: true,
         headline: (
           <>

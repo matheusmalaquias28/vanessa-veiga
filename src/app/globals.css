@@ -201,6 +201,25 @@ html.lenis body {
   --color-gold: #f5c400;
 }
 
+/* Rolo de filme da página Sobre (faixas infinitas) */
+@keyframes film-scroll {
+  to { transform: translateX(-50%); }
+}
+.film-track {
+  animation: film-scroll 60s linear infinite;
+  will-change: transform;
+}
+.film-sprockets {
+  height: 8px;
+  margin-inline: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Crect width='12' height='8' rx='2' fill='%23f3f0e9' fill-opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 12px 8px;
+  background-repeat: space no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-track { animation: none !important; }
+}
+
 /* Modal de compra dos livros */
 @keyframes modal-fade {
   from { opacity: 0; }

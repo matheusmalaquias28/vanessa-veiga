@@ -12,7 +12,7 @@ export default function StreamingPage() {
     <AreaPage
       config={{
         category: "streaming",
-        cover: "/images/areas/streaming.webp",
+        cover: "/images/projetos/streaming-hero.webp",
         headline: (
           <>
             Novas telas. Infinitas possibilidades de <span className="serif-accent">contar histórias.</span>

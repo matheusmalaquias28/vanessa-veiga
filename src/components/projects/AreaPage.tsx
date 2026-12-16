@@ -49,11 +49,12 @@ export function AreaPage({ config }: { config: AreaConfig }) {
   const next = categories[categoryOrder[(categoryOrder.indexOf(config.category) + 1) % categoryOrder.length]];
   const dark = config.dark;
 
-  // TV separa dramaturgia de programas; filmes separam longas de curtas
+  // TV separa novelas, séries e programas/especiais; filmes separam longas de curtas
   const groups =
     config.category === "tv"
       ? [
-          { title: "Dramaturgia", items: rest.filter((p) => p.tvGroup === "dramaturgia") },
+          { title: "Novelas", items: rest.filter((p) => p.tvGroup === "dramaturgia" && p.format === "Novela") },
+          { title: "Séries", items: rest.filter((p) => p.tvGroup === "dramaturgia" && p.format !== "Novela") },
           { title: "Programas & Especiais", items: rest.filter((p) => p.tvGroup === "programas") },
         ]
       : [

@@ -81,7 +81,7 @@ export const categories: Record<
     href: "/projetos/cinema",
     tagline: "Um olhar para o talento. Uma escolha para cada história.",
     cta: "Explorar cinema",
-    image: "/images/areas/cinema.webp",
+    image: "/images/projetos/cinema-hero.webp",
     tone: "#141414",
     ink: "light",
   },
@@ -90,7 +90,7 @@ export const categories: Record<
     href: "/projetos/streaming",
     tagline: "Escolhas de elenco que traduzem as singularidades de cada projeto.",
     cta: "Explorar streaming",
-    image: "/images/areas/streaming.webp",
+    image: "/images/projetos/streaming-hero.webp",
     tone: "#2a2522",
     ink: "light",
   },
@@ -495,7 +495,7 @@ const projectList: Project[] = [
   { slug: "por-toda-a-minha-vida", title: "Por Toda a Minha Vida", category: "tv", tvGroup: "dramaturgia", year: "2006", production: "TV Globo", image: "/images/projetos/galeria/por-toda-a-minha-vida/01.webp" },
 
   // Programas & especiais
-  { slug: "quando-voce-acredita-existe", title: "Quando Você Acredita, Existe", category: "tv", tvGroup: "programas", format: "Especial de fim de ano", year: "2019", production: "TV Globo", image: "/images/projetos/quando-voce-acredita-existe.webp" },
+  { slug: "quando-voce-acredita-existe", title: "Quando Você Acredita, Existe", category: "tv", tvGroup: "programas", format: "Especial de fim de ano", year: "2019", production: "TV Globo", image: "/images/projetos/quando-voce-acredita-existe-capa.webp" },
   { slug: "meu-filho-nunca-faria-isso", title: "Meu Filho Nunca Faria Isso", category: "tv", tvGroup: "programas", format: "Quadro do Fantástico", year: "2019", production: "TV Globo", image: "/images/projetos/meu-filho-nunca-faria-isso.webp" },
   { slug: "vai-fazer-o-que", title: "Vai Fazer o Quê?", category: "tv", tvGroup: "programas", format: "Quadro do Fantástico", year: "2016–2018", production: "TV Globo", image: "/images/projetos/vai-fazer-o-que.webp" },
   { slug: "zorra-total", title: "Zorra Total", category: "tv", tvGroup: "programas", year: "2011–2013", production: "TV Globo", image: "/images/projetos/zorra-total.webp" },
@@ -505,12 +505,12 @@ const projectList: Project[] = [
   { slug: "linha-direta", title: "Linha Direta e Linha Direta Justiça", category: "tv", tvGroup: "programas", year: "2006–2007", production: "TV Globo", image: "/images/projetos/linha-direta.webp" },
   { slug: "cena-aberta", title: "Cena Aberta", category: "tv", tvGroup: "programas", year: "2003", production: "TV Globo / Casa de Cinema de Porto Alegre", image: "/images/projetos/cena-aberta.webp" },
   { slug: "caca-talentos", title: "Caça Talentos", category: "tv", tvGroup: "programas", year: "1997–1998", production: "TV Globo", image: "/images/projetos/caca-talentos.webp" },
-  { slug: "tempero-de-familia", title: "Tempero de Família – Café da Manhã", category: "tv", tvGroup: "programas", year: "2020", image: u("1604073788733-f01b27fe34cd") },
+  { slug: "tempero-de-familia", title: "Tempero de Família – Café da Manhã", category: "tv", tvGroup: "programas", year: "2020", image: "/images/projetos/tempero-de-familia.webp" },
   { slug: "vilas-que-amamos", title: "Vilãs que Amamos", category: "tv", tvGroup: "programas", year: "2019", platform: "Canal VIVA", image: "/images/projetos/galeria/vilas-que-amamos/01.webp" },
   { slug: "sem-malas", title: "Sem Malas", category: "tv", tvGroup: "programas", format: "Projeto-piloto", year: "2011–2013", production: "Independente", image: u("1777146464379-c527ae8c92f0") },
   { slug: "expo-food", title: "Expo Food", category: "tv", tvGroup: "programas", year: "2011", image: u("1762291629616-3e2c044c79a0") },
   { slug: "fashion-business", title: "Fashion Business", category: "tv", tvGroup: "programas", year: "2011", image: u("1529229504105-4ea795dcbf59") },
-  { slug: "band-folia", title: "Band Folia", category: "tv", tvGroup: "programas", year: "1999–2005", platform: "TV Bandeirantes", image: u("1761229660731-891484da5c35") },
+  { slug: "band-folia", title: "Band Folia", category: "tv", tvGroup: "programas", year: "1999–2005", platform: "TV Bandeirantes", image: "/images/projetos/band-folia.webp" },
 ];
 
 /** Créditos, vídeos e matérias enviados pela cliente (documento "Novas inserções 2023 e 2026"). */

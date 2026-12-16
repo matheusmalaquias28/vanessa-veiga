@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProcessList } from "@/components/about/ProcessList";
+import { FilmReel } from "@/components/about/FilmReel";
 import { Tsuru } from "@/components/brand";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { FadeUp, RevealImage, ScrubWords, SplitReveal } from "@/components/ui/motion";
@@ -12,6 +13,24 @@ export const metadata: Metadata = {
 };
 
 const bioBold = "font-medium text-paper";
+
+/** Fotos de bastidores do rolo de filme da biografia (fotogramas 4:3; focus ajusta o recorte das verticais). */
+const backstage = [
+  { src: "/images/vanessa/bastidores/01.webp", focus: "object-[50%_30%]" },
+  { src: "/images/vanessa/bastidores/08.webp", focus: "object-[50%_25%]" },
+  { src: "/images/vanessa/bastidores/02.webp", focus: "object-[50%_30%]" },
+  { src: "/images/vanessa/bastidores/09.webp", focus: "object-[50%_35%]" },
+  { src: "/images/vanessa/bastidores/03.webp" },
+  { src: "/images/vanessa/bastidores/10.webp" },
+  { src: "/images/vanessa/bastidores/04.webp", focus: "object-[50%_40%]" },
+  { src: "/images/vanessa/bastidores/11.webp", focus: "object-[50%_78%]" },
+  { src: "/images/vanessa/bastidores/05.webp", focus: "object-[50%_25%]" },
+  { src: "/images/vanessa/bastidores/12.webp", focus: "object-[50%_35%]" },
+  { src: "/images/vanessa/bastidores/06.webp" },
+  { src: "/images/vanessa/bastidores/13.webp", focus: "object-[50%_35%]" },
+  { src: "/images/vanessa/bastidores/07.webp", focus: "object-[50%_40%]" },
+  { src: "/images/vanessa/bastidores/14.webp", focus: "object-[50%_60%]" },
+];
 
 /** Converte trechos marcados com **texto** em <strong>. */
 function withBold(text: string, className: string) {
@@ -95,10 +114,9 @@ export default function SobrePage() {
               </FadeUp>
               <FadeUp delay={0.1} className="space-y-6 font-extralight leading-relaxed text-paper/75 md:text-lg">
                 <p>
-                  Ao longo dessa trajetória, participou de projetos como <strong className={bioBold}>Olga</strong>,{" "}
-                  <strong className={bioBold}>Vai que Cola 2</strong>, <strong className={bioBold}>Jovens Polacas</strong>,{" "}
-                  <strong className={bioBold}>Depois do Universo</strong>,{" "}
-                  <strong className={bioBold}>Segunda Chamada</strong> e muitas outras produções.
+                  Ao longo dessa trajetória, participou de projetos como{" "}
+                  <strong className={bioBold}>Segunda Chamada</strong>, <strong className={bioBold}>Rock Story</strong>,{" "}
+                  <strong className={bioBold}>Se Eu Fechar os Olhos Agora</strong> e muitas outras produções.
                 </p>
                 <p>
                   Com um olhar atento às particularidades de cada narrativa, Vanessa desenvolve processos de seleção que
@@ -110,21 +128,16 @@ export default function SobrePage() {
           </div>
         </div>
 
-        <div className="relative mt-28 grid items-center gap-12 md:mt-40 lg:grid-cols-12">
-          <RevealImage
-            src={portraits.aboutAlt}
-            alt="Vanessa Veiga"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            from="bottom"
-            className="aspect-[4/5] lg:col-span-5"
-            imgClassName="grayscale"
-          />
-          <div className="lg:col-span-6 lg:col-start-7">
-            <ScrubWords className="serif-accent text-[clamp(2rem,4vw,4.25rem)] leading-[1.1]">
-              Mais do que selecionar nomes, dirigir elenco é compreender histórias e reconhecer quem pode dar vida a elas.
-            </ScrubWords>
-          </div>
+        <div className="relative mx-auto mt-28 max-w-5xl text-center md:mt-40">
+          <ScrubWords className="serif-accent text-[clamp(2rem,4vw,4.25rem)] leading-[1.1]">
+            Mais do que selecionar nomes, dirigir elenco é compreender histórias e reconhecer quem pode dar vida a elas.
+          </ScrubWords>
         </div>
+        <FilmReel
+          photos={backstage}
+          label="Bastidores: Vanessa Veiga com elencos em set e em testes"
+          className="-mx-5 -mb-28 mt-8 md:-mx-10 md:-mb-44 md:mt-12"
+        />
       </section>
 
       {/* mini bio */}

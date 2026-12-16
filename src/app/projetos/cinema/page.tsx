@@ -12,7 +12,7 @@ export default function CinemaPage() {
     <AreaPage
       config={{
         category: "cinema",
-        cover: "/images/areas/cinema.webp",
+        cover: "/images/projetos/cinema-hero.webp",
         headline: (
           <>
             Entre o roteiro e a tela, a escolha de quem conta a <span className="serif-accent">história.</span>
